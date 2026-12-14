@@ -1,0 +1,12 @@
+# The app the integration tests start: its own schema, as a real app sets it.
+org4j:
+  four-eyes:
+    transaction-manager: appTransactionManager
+    entity-manager-factory: appEntityManagerFactory
+
+# The app's schema has no repositories: none to look for under a default entity manager.
+spring:
+  data:
+    jpa:
+      repositories:
+        enabled: false

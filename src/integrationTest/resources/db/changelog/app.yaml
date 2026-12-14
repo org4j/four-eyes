@@ -1,0 +1,4 @@
+# An app's changelog: four-eyes' table in its own schema.
+databaseChangeLog:
+  - property: { name: four-eyes.schema, value: app }
+  - include: { file: db/changelog/platform-four-eyes.yaml }

@@ -1,0 +1,32 @@
+# four-eyes' table, in the app's schema: the app's changelog sets four-eyes.schema and includes this file.
+databaseChangeLog:
+  - changeSet:
+      id: four-eyes-001-approval-request
+      author: four-eyes
+      changes:
+        - createTable:
+            schemaName: ${four-eyes.schema}
+            tableName: approval_request
+            remarks: An action one person asks for and another decides
+            columns:
+              - column: { name: id, type: uuid, constraints: { primaryKey: true } }
+              - column: { name: action, type: varchar(64), constraints: { nullable: false } }
+              - column: { name: subject_id, type: varchar(128), constraints: { nullable: false } }
+              - column: { name: permission, type: varchar(128), constraints: { nullable: false }, remarks: What the decider must hold }
+              - column: { name: details, type: text, remarks: The action's own data; never read by four-eyes }
+              - column: { name: comment, type: varchar(500), constraints: { nullable: false } }
+              - column: { name: requested_by, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: requested_at, type: timestamptz, constraints: { nullable: false } }
+              - column: { name: expires_at, type: timestamptz, remarks: "Null: waits until decided" }
+              - column: { name: state, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: decided_by, type: varchar(255) }
+              - column: { name: decided_at, type: timestamptz }
+              - column: { name: decision_comment, type: varchar(500) }
+        - createIndex:
+            schemaName: ${four-eyes.schema}
+            tableName: approval_request
+            indexName: ix_approval_request_state
+            columns: [{ column: { name: state } }, { column: { name: requested_at } }]
+        - sql:
+            comment: At most one waiting request per action and subject
+            sql: create unique index uq_approval_request_waiting on ${four-eyes.schema}.approval_request (action, subject_id) where state = 'WAITING'
