@@ -101,8 +101,8 @@ class FourEyesIT {
     ApprovalRequestDto asked = askUnblock();
     acting.as(asker, "COMPLIANCE");
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_OWN, () -> fourEyes.approve(asked.id()));
-    refused(FourEyesExceptionStatus.FOUR_EYES_OWN, () -> fourEyes.reject(asked.id(), "no"));
+    refused(FourEyesExceptionStatus.APPROVAL_OWN, () -> fourEyes.approve(asked.id()));
+    refused(FourEyesExceptionStatus.APPROVAL_OWN, () -> fourEyes.reject(asked.id(), "no"));
   }
 
   @Test
@@ -110,7 +110,7 @@ class FourEyesIT {
     ApprovalRequestDto asked = askUnblock();
     acting.as("checker", "CHECKER");
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_NOT_ALLOWED, () -> fourEyes.approve(asked.id()));
+    refused(FourEyesExceptionStatus.APPROVAL_NOT_ALLOWED, () -> fourEyes.approve(asked.id()));
     assertThat(stateOf(asked)).isEqualTo(RequestState.WAITING);
   }
 
@@ -118,7 +118,7 @@ class FourEyesIT {
   void oneRequestWaitsPerActionAndSubject() {
     askUnblock();
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_WAITING, this::askUnblock);
+    refused(FourEyesExceptionStatus.APPROVAL_WAITING, this::askUnblock);
     acting.as(asker);
     assertThat(fourEyes.ask(new Ask("end-rule", subject, "end it", null)).state())
         .isEqualTo(RequestState.WAITING);
@@ -130,7 +130,7 @@ class FourEyesIT {
     clock.move(Duration.ofHours(24));
     acting.as("checker", "COMPLIANCE");
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_CLOSED, () -> fourEyes.approve(lapsed.id()));
+    refused(FourEyesExceptionStatus.APPROVAL_CLOSED, () -> fourEyes.approve(lapsed.id()));
     assertThat(stateOf(lapsed)).isEqualTo(RequestState.EXPIRED);
     assertThat(askUnblock().state()).isEqualTo(RequestState.WAITING);
     assertThat(stateOf(lapsed)).isEqualTo(RequestState.EXPIRED);
@@ -154,8 +154,8 @@ class FourEyesIT {
     acting.as("checker", "COMPLIANCE");
     fourEyes.approve(asked.id());
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_CLOSED, () -> fourEyes.reject(asked.id(), "no"));
-    refused(FourEyesExceptionStatus.FOUR_EYES_CLOSED, () -> fourEyes.approve(asked.id()));
+    refused(FourEyesExceptionStatus.APPROVAL_CLOSED, () -> fourEyes.reject(asked.id(), "no"));
+    refused(FourEyesExceptionStatus.APPROVAL_CLOSED, () -> fourEyes.approve(asked.id()));
   }
 
   @Test
@@ -207,7 +207,7 @@ class FourEyesIT {
   void anUnknownRequestIsNotFound() {
     acting.as("checker", "COMPLIANCE");
 
-    refused(FourEyesExceptionStatus.FOUR_EYES_NOT_FOUND, () -> fourEyes.approve(UUID.randomUUID()));
+    refused(FourEyesExceptionStatus.APPROVAL_NOT_FOUND, () -> fourEyes.approve(UUID.randomUUID()));
   }
 
   @Test

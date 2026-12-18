@@ -1,37 +1,37 @@
 org4j:
   error:
     codes:
-      FOUR_EYES_NOT_FOUND:
+      APPROVAL_NOT_FOUND:
         http-code: 404
-        title: four-eyes-not-found
+        title: approval-not-found
         is-loggable: false
         message-en: "There is no such request."
         message-ru: "Такого запроса нет."
         message-uz: "Bunday sörov topilmadi."
-      FOUR_EYES_OWN:
+      APPROVAL_OWN:
         http-code: 403
-        title: four-eyes-own
+        title: approval-own
         is-loggable: false
         message-en: "Someone else decides your request."
         message-ru: "Ваш запрос решает другой сотрудник."
         message-uz: "Sörovingiz böyiça qarorni boşqa xodim qabul qiladi."
-      FOUR_EYES_NOT_ALLOWED:
+      APPROVAL_NOT_ALLOWED:
         http-code: 403
-        title: four-eyes-not-allowed
+        title: approval-not-allowed
         is-loggable: false
         message-en: "You can't decide this request."
         message-ru: "Вы не можете решить этот запрос."
         message-uz: "Siz bu sörov böyiça qaror qabul qila olmaysiz."
-      FOUR_EYES_WAITING:
+      APPROVAL_WAITING:
         http-code: 409
-        title: four-eyes-waiting
+        title: approval-waiting
         is-loggable: false
         message-en: "A request for this is already waiting for a decision."
         message-ru: "Запрос на это уже ждёт решения."
         message-uz: "Bu böyiça sörov allaqaçon qaror kutmoqda."
-      FOUR_EYES_CLOSED:
+      APPROVAL_CLOSED:
         http-code: 409
-        title: four-eyes-closed
+        title: approval-closed
         is-loggable: false
         message-en: "This request was already decided, or has expired."
         message-ru: "Этот запрос уже решён или истёк."

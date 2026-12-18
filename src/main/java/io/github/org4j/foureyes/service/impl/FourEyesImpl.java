@@ -62,7 +62,7 @@ public class FourEyesImpl implements FourEyes {
               try {
                 requests.saveAndFlush(request);
               } catch (DataIntegrityViolationException e) {
-                throw new GeneralException(FourEyesExceptionStatus.FOUR_EYES_WAITING, e);
+                throw new GeneralException(FourEyesExceptionStatus.APPROVAL_WAITING, e);
               }
               ApprovalRequestDto asked = mapper.toDto(request, now);
               events.publishEvent(new ApprovalRequested(asked));
@@ -109,16 +109,16 @@ public class FourEyesImpl implements FourEyes {
     ApprovalRequest request =
         requests
             .findLockedById(id)
-            .orElseThrow(() -> new GeneralException(FourEyesExceptionStatus.FOUR_EYES_NOT_FOUND));
+            .orElseThrow(() -> new GeneralException(FourEyesExceptionStatus.APPROVAL_NOT_FOUND));
     if (request.stateAt(now) != RequestState.WAITING) {
-      throw new GeneralException(FourEyesExceptionStatus.FOUR_EYES_CLOSED);
+      throw new GeneralException(FourEyesExceptionStatus.APPROVAL_CLOSED);
     }
     String decider = staff.current();
     if (request.getRequestedBy().equals(decider)) {
-      throw new GeneralException(FourEyesExceptionStatus.FOUR_EYES_OWN);
+      throw new GeneralException(FourEyesExceptionStatus.APPROVAL_OWN);
     }
     if (!staff.holds(request.getPermission())) {
-      throw new GeneralException(FourEyesExceptionStatus.FOUR_EYES_NOT_ALLOWED);
+      throw new GeneralException(FourEyesExceptionStatus.APPROVAL_NOT_ALLOWED);
     }
     request.decide(state, decider, comment, now);
     return mapper.toDto(request, now);
